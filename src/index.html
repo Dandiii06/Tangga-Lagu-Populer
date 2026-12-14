@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tangga Lagu — Insertion Sort vs Merge Sort</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <p class="kicker">Tugas Besar Analisis Kompleksitas Algoritma</p>
+      <h1>Tangga Lagu Populer</h1>
+      <p class="lede">Urutkan ribuan lagu Spotify berdasarkan popularitas dengan dua algoritma, lalu lihat sendiri mana yang lebih cepat dan kapan.</p>
+      <div class="dataset">
+        <span id="dataset-status" role="status" data-state="loading">Memuat dataset…</span>
+        <label class="file">
+          Pilih CSV lain
+          <input type="file" id="dataset-file" accept=".csv,text/csv">
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tabs" role="tablist" aria-label="Fitur aplikasi">
+      <button role="tab" id="tab-sort" aria-controls="panel-sort" aria-selected="true">Urutkan chart</button>
+      <button role="tab" id="tab-bench" aria-controls="panel-bench" aria-selected="false">Uji performa</button>
+    </div>
+
+    <!-- ===== Panel 1: fitur urutan chart ===== -->
+    <section id="panel-sort" role="tabpanel" aria-labelledby="tab-sort">
+      <form id="sort-form" class="controls">
+        <fieldset class="algo-pick">
+          <legend>Algoritma</legend>
+          <label class="choice choice-insertion">
+            <input type="radio" name="algo" value="insertion" checked>
+            <span><strong>Insertion Sort</strong><small>iteratif</small></span>
+          </label>
+          <label class="choice choice-merge">
+            <input type="radio" name="algo" value="merge">
+            <span><strong>Merge Sort</strong><small>rekursif</small></span>
+          </label>
+        </fieldset>
+
+        <label>Jumlah lagu (n)
+          <input type="number" id="size" min="2" max="20000" value="1000">
+        </label>
+        <label>Kondisi data
+          <select id="scenario">
+            <option value="average">Acak (average case)</option>
+            <option value="best">Hampir terurut (best case)</option>
+            <option value="worst">Terurut terbalik (worst case)</option>
+          </select>
+        </label>
+        <label>Seed sampel
+          <input type="number" id="seed" value="2026">
+        </label>
+        <button type="submit" class="primary" data-needs-data>Urutkan</button>
+      </form>
+
+      <div id="results" hidden>
+        <dl class="stats">
+          <div><dt>Waktu eksekusi</dt><dd id="stat-time">–</dd></div>
+          <div><dt>Jumlah perbandingan</dt><dd id="stat-cmp">–</dd></div>
+          <div><dt>Ukuran data</dt><dd id="stat-n">–</dd></div>
+          <div><dt>Teori untuk kondisi ini</dt><dd id="stat-theory">–</dd></div>
+        </dl>
+        <p id="result-note" class="note"></p>
+        <ol id="chart-body" class="chart" aria-label="Daftar lagu terurut berdasarkan popularitas"></ol>
+      </div>
+    </section>
+
+    <!-- ===== Panel 2: benchmark ===== -->
+    <section id="panel-bench" role="tabpanel" aria-labelledby="tab-bench" hidden>
+      <form id="bench-form" class="controls">
+        <label class="wide">Ukuran data (pisahkan dengan koma)
+          <input type="text" id="sizes" inputmode="numeric">
+        </label>
+        <label>Pengulangan per titik
+          <input type="number" id="repeats" min="3" max="51" value="9">
+        </label>
+        <label>Data baru best case (%)
+          <input type="number" id="best-fraction" min="0.1" max="50" step="0.1" value="1">
+        </label>
+        <label>Seed sampel
+          <input type="number" id="bench-seed" value="2026">
+        </label>
+        <button type="submit" class="primary" id="bench-run" data-needs-data>Jalankan benchmark</button>
+      </form>
+      <progress id="bench-progress" max="1" value="0" hidden></progress>
+      <p id="bench-status" class="note" role="status"></p>
+
+      <div id="bench-results" hidden>
+        <div class="toolbar">
+          <fieldset>
+            <legend>Metrik</legend>
+            <label><input type="radio" name="metric" value="medianMs" checked> Waktu</label>
+            <label><input type="radio" name="metric" value="comparisons"> Perbandingan</label>
+          </fieldset>
+          <fieldset>
+            <legend>Sumbu Y</legend>
+            <label><input type="radio" name="yscale" value="linear" checked> Linear</label>
+            <label><input type="radio" name="yscale" value="log"> Logaritmik</label>
+          </fieldset>
+          <span class="spacer"></span>
+          <button type="button" id="export-csv">Unduh CSV</button>
+          <button type="button" id="export-json">Unduh JSON</button>
+        </div>
+
+        <div class="charts">
+          <figure><canvas id="chart-best" aria-label="Grafik best case"></canvas>
+            <button type="button" data-save-chart="best">Simpan PNG</button></figure>
+          <figure><canvas id="chart-average" aria-label="Grafik average case"></canvas>
+            <button type="button" data-save-chart="average">Simpan PNG</button></figure>
+          <figure><canvas id="chart-worst" aria-label="Grafik worst case"></canvas>
+            <button type="button" data-save-chart="worst">Simpan PNG</button></figure>
+        </div>
+
+        <h2>Eksponen pertumbuhan empiris</h2>
+        <p class="note">Kemiringan garis pada grafik log-log (metrik terhadap n). Sekitar 1 berarti linear atau n log n, sekitar 2 berarti kuadratik.</p>
+        <div class="table-wrap">
+          <table id="growth-table">
+            <thead><tr><th>Kondisi</th><th>Algoritma</th><th class="num">Eksponen waktu</th><th class="num">Eksponen perbandingan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2>Data hasil pengukuran</h2>
+        <div class="table-wrap">
+          <table id="result-table">
+            <thead><tr><th>Kondisi</th><th>Algoritma</th><th class="num">n</th><th class="num">Median (ms)</th><th class="num">Perbandingan</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    Dataset: Spotify Tracks Dataset (Kaggle, maharshipandya). Kedua algoritma ditulis sendiri tanpa fungsi sort bawaan.
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

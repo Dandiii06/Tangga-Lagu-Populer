@@ -1,0 +1,13 @@
+{
+  "name": "spotify-chart-sort-benchmark",
+  "version": "1.0.0",
+  "description": "Perbandingan Insertion Sort (iteratif) vs Merge Sort (rekursif) untuk mengurutkan lagu berdasarkan popularitas.",
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/server.js",
+    "test": "node --test tests/sort.test.js",
+    "benchmark": "node scripts/benchmark-cli.js"
+  },
+  "engines": { "node": ">=18" },
+  "license": "MIT"
+}

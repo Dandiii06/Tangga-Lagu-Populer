@@ -1,0 +1,476 @@
+{
+  "results": [
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 100,
+      "medianMs": 0.0005516007905137272,
+      "meanMs": 0.0016682476943347352,
+      "minMs": 0.0005468063241105375,
+      "comparisons": 192
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 100,
+      "medianMs": 0.0038046849315067025,
+      "meanMs": 0.00876566514459651,
+      "minMs": 0.003683205479451815,
+      "comparisons": 360
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 200,
+      "medianMs": 0.0007658779999999296,
+      "meanMs": 0.0015016855555555694,
+      "minMs": 0.0006898400000000037,
+      "comparisons": 269
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 200,
+      "medianMs": 0.008735133720930065,
+      "meanMs": 0.009164680878552954,
+      "minMs": 0.008591206395348848,
+      "comparisons": 816
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 400,
+      "medianMs": 0.0025219479999998382,
+      "meanMs": 0.0025538079999999404,
+      "minMs": 0.0024458659999997963,
+      "comparisons": 1184
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 400,
+      "medianMs": 0.019158620253164563,
+      "meanMs": 0.019300215893108257,
+      "minMs": 0.01899209493670837,
+      "comparisons": 1841
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 600,
+      "medianMs": 0.0044391960000000385,
+      "meanMs": 0.004548920222222225,
+      "minMs": 0.004234117999999853,
+      "comparisons": 2060
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 600,
+      "medianMs": 0.033241168421052764,
+      "meanMs": 0.03311517426900563,
+      "minMs": 0.03247622105263154,
+      "comparisons": 2945
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 800,
+      "medianMs": 0.011603721238937968,
+      "meanMs": 0.01172163274336279,
+      "minMs": 0.011465858407079527,
+      "comparisons": 5158
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 800,
+      "medianMs": 0.0515947413793097,
+      "meanMs": 0.0517711647509576,
+      "minMs": 0.05091546551724064,
+      "comparisons": 4098
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "best",
+      "n": 1000,
+      "medianMs": 0.012006244897958953,
+      "meanMs": 0.012133061224489821,
+      "minMs": 0.011617469387755016,
+      "comparisons": 5266
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "best",
+      "n": 1000,
+      "medianMs": 0.06474664444444392,
+      "meanMs": 0.0652833728395058,
+      "minMs": 0.06387228888888785,
+      "comparisons": 5098
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 100,
+      "medianMs": 0.005713164000000006,
+      "meanMs": 0.005771444222222246,
+      "minMs": 0.005590446000000157,
+      "comparisons": 2477
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 100,
+      "medianMs": 0.004879460000000108,
+      "meanMs": 0.004974800444444429,
+      "minMs": 0.004786117999999988,
+      "comparisons": 542
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 200,
+      "medianMs": 0.021087986301369852,
+      "meanMs": 0.021178921613394148,
+      "minMs": 0.020649260273972993,
+      "comparisons": 9711
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 200,
+      "medianMs": 0.011270353741496656,
+      "meanMs": 0.012058919879062708,
+      "minMs": 0.010902326530612651,
+      "comparisons": 1229
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 400,
+      "medianMs": 0.08412024324324242,
+      "meanMs": 0.08488735735735722,
+      "minMs": 0.08255424324324173,
+      "comparisons": 40859
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 400,
+      "medianMs": 0.025897515789474232,
+      "meanMs": 0.02611193450292408,
+      "minMs": 0.025264494736840885,
+      "comparisons": 2871
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 600,
+      "medianMs": 0.17435216666665887,
+      "meanMs": 0.17895092592592518,
+      "minMs": 0.17244699999999588,
+      "comparisons": 86400
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 600,
+      "medianMs": 0.0447529137931042,
+      "meanMs": 0.045802227969348484,
+      "minMs": 0.044482741379311096,
+      "comparisons": 4642
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 800,
+      "medianMs": 0.3040415555555632,
+      "meanMs": 0.3057205925925942,
+      "minMs": 0.29702000000000023,
+      "comparisons": 151960
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 800,
+      "medianMs": 0.07092815384615465,
+      "meanMs": 0.07407998290598354,
+      "minMs": 0.06816164102564215,
+      "comparisons": 6471
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "average",
+      "n": 1000,
+      "medianMs": 0.48416399999999676,
+      "meanMs": 0.4974375714285716,
+      "minMs": 0.4809029999999958,
+      "comparisons": 246476
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "average",
+      "n": 1000,
+      "medianMs": 0.09419838709677165,
+      "meanMs": 0.09896369892473109,
+      "minMs": 0.08932306451613166,
+      "comparisons": 8387
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 100,
+      "medianMs": 0.01052097560975524,
+      "meanMs": 0.01206487895212336,
+      "minMs": 0.010371934959349767,
+      "comparisons": 4859
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 100,
+      "medianMs": 0.00466462500000068,
+      "meanMs": 0.004699025900900759,
+      "minMs": 0.004498516891891774,
+      "comparisons": 348
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 200,
+      "medianMs": 0.040995322580644616,
+      "meanMs": 0.04104776881720438,
+      "minMs": 0.039820080645162924,
+      "comparisons": 19402
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 200,
+      "medianMs": 0.010811643356643348,
+      "meanMs": 0.010955391608391726,
+      "minMs": 0.010591989510489553,
+      "comparisons": 846
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 400,
+      "medianMs": 0.15557000000000015,
+      "meanMs": 0.15601257222222228,
+      "minMs": 0.1521859999999947,
+      "comparisons": 77864
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 400,
+      "medianMs": 0.022415992907802364,
+      "meanMs": 0.02273402600472811,
+      "minMs": 0.02120810638297829,
+      "comparisons": 2000
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 600,
+      "medianMs": 0.30508150000000567,
+      "meanMs": 0.30571331111110944,
+      "minMs": 0.30060729999997876,
+      "comparisons": 174782
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 600,
+      "medianMs": 0.03432724719101224,
+      "meanMs": 0.03428464794007474,
+      "minMs": 0.03358748314606733,
+      "comparisons": 3204
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 800,
+      "medianMs": 0.5477529999999812,
+      "meanMs": 0.5473341666666673,
+      "minMs": 0.5323116666666389,
+      "comparisons": 309642
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 800,
+      "medianMs": 0.04769995384615588,
+      "meanMs": 0.04889708205128278,
+      "minMs": 0.04692175384615649,
+      "comparisons": 4548
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "paradigm": "iteratif",
+      "scenario": "worst",
+      "n": 1000,
+      "medianMs": 0.9375212500000316,
+      "meanMs": 0.9378960277777852,
+      "minMs": 0.9287330000000225,
+      "comparisons": 484728
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "paradigm": "rekursif",
+      "scenario": "worst",
+      "n": 1000,
+      "medianMs": 0.06751765909090905,
+      "meanMs": 0.0680142676767681,
+      "minMs": 0.06694361363636082,
+      "comparisons": 5735
+    }
+  ],
+  "growthTime": [
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "best",
+      "exponent": 1.456579110672653
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "best",
+      "exponent": 1.2390877332928136
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "average",
+      "exponent": 1.9232815224518873
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "average",
+      "exponent": 1.2860442582290843
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "worst",
+      "exponent": 1.9163166916119507
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "worst",
+      "exponent": 1.1291650349594624
+    }
+  ],
+  "growthCmp": [
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "best",
+      "exponent": 1.5860701236359853
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "best",
+      "exponent": 1.1587918162447508
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "average",
+      "exponent": 1.9913822564166428
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "average",
+      "exponent": 1.1935245313996723
+    },
+    {
+      "algorithm": "insertion",
+      "label": "Insertion Sort",
+      "scenario": "worst",
+      "exponent": 1.9988699331832118
+    },
+    {
+      "algorithm": "merge",
+      "label": "Merge Sort",
+      "scenario": "worst",
+      "exponent": 1.2206697898148908
+    }
+  ]
+}
