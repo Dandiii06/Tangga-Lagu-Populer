@@ -7,7 +7,7 @@ Tugas Besar Analisis Kompleksitas Algoritma (SE-49-04). Studi kasus nomor 10: *F
 | NIM | Nama Lengkap | Peran |
 |---|---|---|
 | `ISI_NIM` | Rizki Dandi Saputra (Ketua) | `ISI_KONTRIBUSI` |
-| `ISI_NIM_ANGGOTA_2` | `ISI_NAMA_ANGGOTA_2` (hapus baris ini jika individu) | `ISI_KONTRIBUSI` |
+| 103022530019 | Fawwaz Azizi Zilulloh  | `ISI_KONTRIBUSI` |
 
 ## 1. Deskripsi Studi Kasus
 
