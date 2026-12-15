@@ -6,8 +6,8 @@ Tugas Besar Analisis Kompleksitas Algoritma (SE-49-04). Studi kasus nomor 10: *F
 
 | NIM | Nama Lengkap | Peran |
 |---|---|---|
-| 103022500114 | Rizki Dandi Saputra (Ketua) | Brainstorming, Create Readme, buat algoritma, tampilan |
-| 103022530019 | Fawwaz Azizi Zilulloh  | Brainstorming, Create Readme,  |
+| 103022500114 | Rizki Dandi Saputra (Ketua) | Brainstorming, Create Readme, buat algoritma insertion, tampilan |
+| 103022530019 | Fawwaz Azizi Zilulloh  | Brainstorming, Create Readme, buat algoritma merge |
 
 ## 1. Deskripsi Studi Kasus
 
