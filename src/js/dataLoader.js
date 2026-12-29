@@ -67,5 +67,8 @@ export function tracksFromCSV(text) {
       popularity,
     });
   }
+  if (tracks.length === 0) {
+    throw new Error('CSV tidak memiliki baris dengan nilai "popularity" yang valid.');
+  }
   return tracks;
 }

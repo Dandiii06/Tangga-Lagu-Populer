@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { tracksFromCSV, parseCSV } from '../src/js/dataLoader.js';
 import { allStrategies } from '../src/js/strategies/index.js';
 import { buildScenario, isSortedDescending, createRng } from '../src/js/scenarios.js';
+import { measure, measureAsync, runSuite, growthExponent } from '../src/js/benchmark.js';
 
 const mk = (pops) => pops.map((p, i) => ({ trackName: `t${i}`, artists: 'a', albumName: 'b', popularity: p, id: i }));
 
@@ -55,4 +56,27 @@ test('skenario dari dataset asli memiliki bentuk yang benar', async () => {
   assert.equal(avg.length, 300);
   // bootstrap saat n melebihi ukuran dataset
   assert.equal(buildScenario(data.slice(0, 50), 200, 'average').length, 200);
+});
+
+test('tracksFromCSV menolak CSV tanpa baris popularity yang valid', () => {
+  assert.throws(() => tracksFromCSV('track_name,popularity\nLagu A,bukan-angka\n'), /popularity/);
+});
+
+test('validasi repeats dan growthExponent pada kasus tepi', async () => {
+  const ins = allStrategies().find((s) => s.id === 'insertion');
+  const sample = mk([30, 10, 20]);
+  assert.throws(() => measure(ins, sample, { repeats: 0 }), /repeats/);
+  assert.throws(() => measure(ins, sample, { repeats: 2.5 }), /repeats/);
+  await assert.rejects(() => measureAsync(ins, sample, { repeats: 0 }), /repeats/);
+  assert.ok(Number.isNaN(growthExponent([{ x: 100, y: 1 }, { x: 100, y: 2 }])));
+  assert.ok(Number.isNaN(growthExponent([{ x: 100, y: 0 }, { x: 200, y: 0 }])));
+});
+
+test('runSuite dapat dibatalkan dengan AbortController', async () => {
+  const controller = new AbortController();
+  controller.abort();
+  await assert.rejects(
+    () => runSuite({ dataset: mk([10, 20, 30, 40]), sizes: [2, 4], repeats: 3, signal: controller.signal }),
+    (err) => err.name === 'AbortError',
+  );
 });

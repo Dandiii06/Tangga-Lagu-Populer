@@ -37,11 +37,44 @@ function median(values) {
   return v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2;
 }
 
+function summarizeSamples(samples, comparisons, batch) {
+  const sum = samples.reduce((s, x) => s + x, 0);
+  return {
+    medianMs: median(samples),
+    meanMs: sum / samples.length,
+    minMs: Math.min(...samples),
+    comparisons,
+    batch,
+  };
+}
+
+function calcBatchSize(pilot, targetMs, maxBatch) {
+  return Math.min(maxBatch, Math.max(1, Math.ceil(targetMs / Math.max(pilot, 0.0005))));
+}
+
+function validateRepeats(repeats) {
+  const count = Number(repeats);
+  if (!Number.isInteger(count) || count < 1) {
+    throw new Error('Jumlah pengulangan (repeats) harus berupa bilangan bulat minimal 1.');
+  }
+  return count;
+}
+
+function throwIfAborted(signal) {
+  if (signal?.aborted) {
+    const err = new Error('Benchmark dibatalkan.');
+    err.name = 'AbortError';
+    throw err;
+  }
+}
+
 /**
  * Ukur satu strategi pada satu data uji.
  * @returns {{medianMs:number, meanMs:number, minMs:number, comparisons:number, batch:number}}
  */
 export function measure(strategy, base, { repeats = 9, targetMs = 3, maxBatch = 500 } = {}) {
+  const repeatCount = validateRepeats(repeats);
+
   // verifikasi kebenaran hasil + hitung perbandingan (di luar pengukuran)
   const check = strategy.run(base.slice());
   if (check.sorted.length !== base.length || !isSortedDescending(check.sorted)) {
@@ -49,24 +82,80 @@ export function measure(strategy, base, { repeats = 9, targetMs = 3, maxBatch = 
   }
 
   // pemanasan JIT + pilot untuk menentukan ukuran batch
-  for (let i = 0; i < 3; i++) timeBatch(strategy, base, 1);
-  const pilot = timeBatch(strategy, base, 5) / 5;
-  const batch = Math.min(maxBatch, Math.max(1, Math.ceil(targetMs / Math.max(pilot, 0.0005))));
+  let lastWarmupMs = 0;
+  for (let i = 0; i < 3; i++) lastWarmupMs = timeBatch(strategy, base, 1);
+  const pilot = lastWarmupMs >= targetMs ? lastWarmupMs : timeBatch(strategy, base, 5) / 5;
+  const batch = calcBatchSize(pilot, targetMs, maxBatch);
 
   const samples = [];
-  for (let r = 0; r < repeats; r++) samples.push(timeBatch(strategy, base, batch) / batch);
+  for (let r = 0; r < repeatCount; r++) samples.push(timeBatch(strategy, base, batch) / batch);
 
-  const sum = samples.reduce((s, x) => s + x, 0);
-  return {
-    medianMs: median(samples),
-    meanMs: sum / samples.length,
-    minMs: Math.min(...samples),
-    comparisons: check.comparisons,
-    batch,
-  };
+  return summarizeSamples(samples, check.comparisons, batch);
 }
 
 const tick = () => new Promise((resolve) => setTimeout(resolve, 0));
+
+/**
+ * Versi asinkron measure() yang memberi kesempatan UI melakukan repaint
+ * di luar jendela pengukuran agar tab browser tidak freeze saat n & repeats besar.
+ */
+export async function measureAsync(strategy, base, {
+  repeats = 9,
+  targetMs = 3,
+  maxBatch = 500,
+  yieldIntervalMs = 16,
+  onSample = () => {},
+  signal,
+} = {}) {
+  const repeatCount = validateRepeats(repeats);
+  throwIfAborted(signal);
+  let lastYield = performance.now();
+
+  // verifikasi kebenaran hasil + hitung perbandingan (di luar pengukuran)
+  const check = strategy.run(base.slice());
+  if (check.sorted.length !== base.length || !isSortedDescending(check.sorted)) {
+    throw new Error(`${strategy.label} menghasilkan urutan yang salah.`);
+  }
+  if (performance.now() - lastYield >= yieldIntervalMs) {
+    await tick();
+    throwIfAborted(signal);
+    lastYield = performance.now();
+  }
+
+  // pemanasan JIT + pilot adaptif (hindari pilot 5x jika 1 eksekusi sudah >= targetMs)
+  let lastWarmupMs = 0;
+  for (let i = 0; i < 3; i++) {
+    throwIfAborted(signal);
+    lastWarmupMs = timeBatch(strategy, base, 1);
+    if (performance.now() - lastYield >= yieldIntervalMs) {
+      await tick();
+      throwIfAborted(signal);
+      lastYield = performance.now();
+    }
+  }
+  throwIfAborted(signal);
+  const pilot = lastWarmupMs >= targetMs ? lastWarmupMs : timeBatch(strategy, base, 5) / 5;
+  if (performance.now() - lastYield >= yieldIntervalMs) {
+    await tick();
+    throwIfAborted(signal);
+    lastYield = performance.now();
+  }
+  const batch = calcBatchSize(pilot, targetMs, maxBatch);
+
+  const samples = [];
+  for (let r = 0; r < repeatCount; r++) {
+    throwIfAborted(signal);
+    samples.push(timeBatch(strategy, base, batch) / batch);
+    if (performance.now() - lastYield >= yieldIntervalMs) {
+      onSample({ sampleIndex: r + 1, repeats: repeatCount, batch });
+      await tick();
+      throwIfAborted(signal);
+      lastYield = performance.now();
+    }
+  }
+
+  return summarizeSamples(samples, check.comparisons, batch);
+}
 
 /**
  * Jalankan seluruh kombinasi ukuran x skenario x algoritma.
@@ -82,7 +171,12 @@ export async function runSuite({
   seed = 2026,
   bestFraction = 0.01,
   onProgress = () => {},
+  signal,
 }) {
+  const repeatCount = validateRepeats(repeats);
+  if (!Array.isArray(dataset) || dataset.length === 0) {
+    throw new Error('Dataset kosong.');
+  }
   const strategies = allStrategies();
   const results = [];
   const total = sizes.length * scenarios.length * strategies.length;
@@ -90,9 +184,30 @@ export async function runSuite({
 
   for (const scenario of scenarios) {
     for (const n of sizes) {
+      throwIfAborted(signal);
       const base = buildScenario(dataset, n, scenario, { seed, bestFraction });
       for (const strategy of strategies) {
-        const m = measure(strategy, base, { repeats });
+        throwIfAborted(signal);
+        onProgress({ done, total, scenario, n, algorithm: strategy.label, phase: 'start', sample: 0, repeats: repeatCount });
+        await tick();                                           // tampilkan status sebelum mulai ukur
+        throwIfAborted(signal);
+        const m = await measureAsync(strategy, base, {
+          repeats: repeatCount,
+          signal,
+          onSample: ({ sampleIndex, repeats: totalRepeats, batch }) => {
+            onProgress({
+              done,
+              total,
+              scenario,
+              n,
+              algorithm: strategy.label,
+              phase: 'sample',
+              sample: sampleIndex,
+              repeats: totalRepeats,
+              batch,
+            });
+          },
+        });
         results.push({
           algorithm: strategy.id,
           label: strategy.label,
@@ -105,8 +220,9 @@ export async function runSuite({
           comparisons: m.comparisons,
         });
         done++;
-        onProgress({ done, total, scenario, n, algorithm: strategy.label });
+        onProgress({ done, total, scenario, n, algorithm: strategy.label, phase: 'done', sample: repeatCount, repeats: repeatCount });
         await tick();                                           // beri kesempatan UI update
+        throwIfAborted(signal);
       }
     }
   }
@@ -125,7 +241,9 @@ export function growthExponent(points) {
   const sy = pts.reduce((s, p) => s + p[1], 0);
   const sxx = pts.reduce((s, p) => s + p[0] * p[0], 0);
   const sxy = pts.reduce((s, p) => s + p[0] * p[1], 0);
-  return (n * sxy - sx * sy) / (n * sxx - sx * sx);
+  const denom = n * sxx - sx * sx;
+  if (denom === 0) return NaN;
+  return (n * sxy - sx * sy) / denom;
 }
 
 /** Rangkum eksponen pertumbuhan per (algoritma, skenario) untuk metrik tertentu. */

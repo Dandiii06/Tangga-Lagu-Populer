@@ -1,4 +1,4 @@
-// Benchmark tanpa UI (Node). Hasil disimpan ke results/benchmark.json dan results/benchmark.csv
+// Benchmark tanpa UI (Node). Hasil disimpan ke results/benchmark-node.json dan results/benchmark-node.csv
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';

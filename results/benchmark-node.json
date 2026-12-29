@@ -6,9 +6,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 100,
-      "medianMs": 0.0005516007905137272,
-      "meanMs": 0.0016682476943347352,
-      "minMs": 0.0005468063241105375,
+      "medianMs": 0.000792340425532094,
+      "meanMs": 0.0008511583924349698,
+      "minMs": 0.0005693617021274513,
       "comparisons": 192
     },
     {
@@ -17,9 +17,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 100,
-      "medianMs": 0.0038046849315067025,
-      "meanMs": 0.00876566514459651,
-      "minMs": 0.003683205479451815,
+      "medianMs": 0.006747169811321654,
+      "meanMs": 0.007432494758909848,
+      "minMs": 0.005847169811320199,
       "comparisons": 360
     },
     {
@@ -28,9 +28,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 200,
-      "medianMs": 0.0007658779999999296,
-      "meanMs": 0.0015016855555555694,
-      "minMs": 0.0006898400000000037,
+      "medianMs": 0.0009311999999999898,
+      "meanMs": 0.000987266666666667,
+      "minMs": 0.0008940000000000055,
       "comparisons": 269
     },
     {
@@ -39,9 +39,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 200,
-      "medianMs": 0.008735133720930065,
-      "meanMs": 0.009164680878552954,
-      "minMs": 0.008591206395348848,
+      "medianMs": 0.010877459016393325,
+      "meanMs": 0.01084617486338797,
+      "minMs": 0.010261065573770413,
       "comparisons": 816
     },
     {
@@ -50,9 +50,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 400,
-      "medianMs": 0.0025219479999998382,
-      "meanMs": 0.0025538079999999404,
-      "minMs": 0.0024458659999997963,
+      "medianMs": 0.002980199999999968,
+      "meanMs": 0.002990622222222227,
+      "minMs": 0.0029600000000000364,
       "comparisons": 1184
     },
     {
@@ -61,9 +61,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 400,
-      "medianMs": 0.019158620253164563,
-      "meanMs": 0.019300215893108257,
-      "minMs": 0.01899209493670837,
+      "medianMs": 0.02379843749999999,
+      "meanMs": 0.02384635416666672,
+      "minMs": 0.02309453124999994,
       "comparisons": 1841
     },
     {
@@ -72,9 +72,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 600,
-      "medianMs": 0.0044391960000000385,
-      "meanMs": 0.004548920222222225,
-      "minMs": 0.004234117999999853,
+      "medianMs": 0.005138400000000047,
+      "meanMs": 0.005193177777777792,
+      "minMs": 0.005028599999999983,
       "comparisons": 2060
     },
     {
@@ -83,9 +83,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 600,
-      "medianMs": 0.033241168421052764,
-      "meanMs": 0.03311517426900563,
-      "minMs": 0.03247622105263154,
+      "medianMs": 0.03790405405405448,
+      "meanMs": 0.03775255255255218,
+      "minMs": 0.03570810810810746,
       "comparisons": 2945
     },
     {
@@ -94,9 +94,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 800,
-      "medianMs": 0.011603721238937968,
-      "meanMs": 0.01172163274336279,
-      "minMs": 0.011465858407079527,
+      "medianMs": 0.011885156250000195,
+      "meanMs": 0.011953732638888943,
+      "minMs": 0.011417187499999981,
       "comparisons": 5158
     },
     {
@@ -105,9 +105,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 800,
-      "medianMs": 0.0515947413793097,
-      "meanMs": 0.0517711647509576,
-      "minMs": 0.05091546551724064,
+      "medianMs": 0.05466491228070194,
+      "meanMs": 0.05523996101364533,
+      "minMs": 0.05175614035087755,
       "comparisons": 4098
     },
     {
@@ -116,9 +116,9 @@
       "paradigm": "iteratif",
       "scenario": "best",
       "n": 1000,
-      "medianMs": 0.012006244897958953,
-      "meanMs": 0.012133061224489821,
-      "minMs": 0.011617469387755016,
+      "medianMs": 0.012852173913043689,
+      "meanMs": 0.013179578392621929,
+      "minMs": 0.012024901185771021,
       "comparisons": 5266
     },
     {
@@ -127,9 +127,9 @@
       "paradigm": "rekursif",
       "scenario": "best",
       "n": 1000,
-      "medianMs": 0.06474664444444392,
-      "meanMs": 0.0652833728395058,
-      "minMs": 0.06387228888888785,
+      "medianMs": 0.06648478260869632,
+      "meanMs": 0.0692925120772952,
+      "minMs": 0.06538043478260978,
       "comparisons": 5098
     },
     {
@@ -138,9 +138,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 100,
-      "medianMs": 0.005713164000000006,
-      "meanMs": 0.005771444222222246,
-      "minMs": 0.005590446000000157,
+      "medianMs": 0.005535399999999981,
+      "meanMs": 0.005551400000000058,
+      "minMs": 0.005271400000000085,
       "comparisons": 2477
     },
     {
@@ -149,9 +149,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 100,
-      "medianMs": 0.004879460000000108,
-      "meanMs": 0.004974800444444429,
-      "minMs": 0.004786117999999988,
+      "medianMs": 0.005181399999999939,
+      "meanMs": 0.0052205555555555685,
+      "minMs": 0.004845600000000104,
       "comparisons": 542
     },
     {
@@ -160,9 +160,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 200,
-      "medianMs": 0.021087986301369852,
-      "meanMs": 0.021178921613394148,
-      "minMs": 0.020649260273972993,
+      "medianMs": 0.021525000000000252,
+      "meanMs": 0.021064950980392065,
+      "minMs": 0.020138970588234884,
       "comparisons": 9711
     },
     {
@@ -171,9 +171,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 200,
-      "medianMs": 0.011270353741496656,
-      "meanMs": 0.012058919879062708,
-      "minMs": 0.010902326530612651,
+      "medianMs": 0.011705118110236397,
+      "meanMs": 0.012081408573928368,
+      "minMs": 0.011116141732283783,
       "comparisons": 1229
     },
     {
@@ -182,9 +182,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 400,
-      "medianMs": 0.08412024324324242,
-      "meanMs": 0.08488735735735722,
-      "minMs": 0.08255424324324173,
+      "medianMs": 0.08876285714285846,
+      "meanMs": 0.08799936507936461,
+      "minMs": 0.08331714285714042,
       "comparisons": 40859
     },
     {
@@ -193,9 +193,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 400,
-      "medianMs": 0.025897515789474232,
-      "meanMs": 0.02611193450292408,
-      "minMs": 0.025264494736840885,
+      "medianMs": 0.029271153846153197,
+      "meanMs": 0.029446367521367707,
+      "minMs": 0.027332692307692898,
       "comparisons": 2871
     },
     {
@@ -204,9 +204,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 600,
-      "medianMs": 0.17435216666665887,
-      "meanMs": 0.17895092592592518,
-      "minMs": 0.17244699999999588,
+      "medianMs": 0.19101176470588357,
+      "meanMs": 0.19810718954248188,
+      "minMs": 0.17881176470587648,
       "comparisons": 86400
     },
     {
@@ -215,9 +215,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 600,
-      "medianMs": 0.0447529137931042,
-      "meanMs": 0.045802227969348484,
-      "minMs": 0.044482741379311096,
+      "medianMs": 0.04983333333333369,
+      "meanMs": 0.05271423001949282,
+      "minMs": 0.047454385964911444,
       "comparisons": 4642
     },
     {
@@ -226,9 +226,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 800,
-      "medianMs": 0.3040415555555632,
-      "meanMs": 0.3057205925925942,
-      "minMs": 0.29702000000000023,
+      "medianMs": 0.3226100000000088,
+      "meanMs": 0.32477555555555504,
+      "minMs": 0.3148900000000026,
       "comparisons": 151960
     },
     {
@@ -237,9 +237,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 800,
-      "medianMs": 0.07092815384615465,
-      "meanMs": 0.07407998290598354,
-      "minMs": 0.06816164102564215,
+      "medianMs": 0.07586176470588203,
+      "meanMs": 0.076508823529411,
+      "minMs": 0.07005588235294039,
       "comparisons": 6471
     },
     {
@@ -248,9 +248,9 @@
       "paradigm": "iteratif",
       "scenario": "average",
       "n": 1000,
-      "medianMs": 0.48416399999999676,
-      "meanMs": 0.4974375714285716,
-      "minMs": 0.4809029999999958,
+      "medianMs": 0.5009285714285657,
+      "meanMs": 0.5098809523809515,
+      "minMs": 0.48961428571429416,
       "comparisons": 246476
     },
     {
@@ -259,9 +259,9 @@
       "paradigm": "rekursif",
       "scenario": "average",
       "n": 1000,
-      "medianMs": 0.09419838709677165,
-      "meanMs": 0.09896369892473109,
-      "minMs": 0.08932306451613166,
+      "medianMs": 0.1013045454545456,
+      "meanMs": 0.10316363636363607,
+      "minMs": 0.09525000000000071,
       "comparisons": 8387
     },
     {
@@ -270,9 +270,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 100,
-      "medianMs": 0.01052097560975524,
-      "meanMs": 0.01206487895212336,
-      "minMs": 0.010371934959349767,
+      "medianMs": 0.0106210526315791,
+      "meanMs": 0.010899454191033081,
+      "minMs": 0.010252280701754563,
       "comparisons": 4859
     },
     {
@@ -281,9 +281,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 100,
-      "medianMs": 0.00466462500000068,
-      "meanMs": 0.004699025900900759,
-      "minMs": 0.004498516891891774,
+      "medianMs": 0.004681290322580554,
+      "meanMs": 0.0047448745519711915,
+      "minMs": 0.004467526881720699,
       "comparisons": 348
     },
     {
@@ -292,9 +292,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 200,
-      "medianMs": 0.040995322580644616,
-      "meanMs": 0.04104776881720438,
-      "minMs": 0.039820080645162924,
+      "medianMs": 0.040589610389609086,
+      "meanMs": 0.040957431457431984,
+      "minMs": 0.03921948051948061,
       "comparisons": 19402
     },
     {
@@ -303,9 +303,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 200,
-      "medianMs": 0.010811643356643348,
-      "meanMs": 0.010955391608391726,
-      "minMs": 0.010591989510489553,
+      "medianMs": 0.010722857142857428,
+      "meanMs": 0.010653809523809635,
+      "minMs": 0.009984642857142489,
       "comparisons": 846
     },
     {
@@ -314,9 +314,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 400,
-      "medianMs": 0.15557000000000015,
-      "meanMs": 0.15601257222222228,
-      "minMs": 0.1521859999999947,
+      "medianMs": 0.1618600000000015,
+      "meanMs": 0.16636833333332987,
+      "minMs": 0.15405499999999392,
       "comparisons": 77864
     },
     {
@@ -325,9 +325,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 400,
-      "medianMs": 0.022415992907802364,
-      "meanMs": 0.02273402600472811,
-      "minMs": 0.02120810638297829,
+      "medianMs": 0.024108264462809018,
+      "meanMs": 0.025441414141413703,
+      "minMs": 0.02277272727272714,
       "comparisons": 2000
     },
     {
@@ -336,9 +336,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 600,
-      "medianMs": 0.30508150000000567,
-      "meanMs": 0.30571331111110944,
-      "minMs": 0.30060729999997876,
+      "medianMs": 0.3603111111111098,
+      "meanMs": 0.3559592592592585,
+      "minMs": 0.341711111111105,
       "comparisons": 174782
     },
     {
@@ -347,9 +347,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 600,
-      "medianMs": 0.03432724719101224,
-      "meanMs": 0.03428464794007474,
-      "minMs": 0.03358748314606733,
+      "medianMs": 0.03839836065573808,
+      "meanMs": 0.038748633879782085,
+      "minMs": 0.036391803278689384,
       "comparisons": 3204
     },
     {
@@ -358,9 +358,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 800,
-      "medianMs": 0.5477529999999812,
-      "meanMs": 0.5473341666666673,
-      "minMs": 0.5323116666666389,
+      "medianMs": 0.6537600000000111,
+      "meanMs": 0.6552400000000085,
+      "minMs": 0.6045599999999922,
       "comparisons": 309642
     },
     {
@@ -369,9 +369,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 800,
-      "medianMs": 0.04769995384615588,
-      "meanMs": 0.04889708205128278,
-      "minMs": 0.04692175384615649,
+      "medianMs": 0.05241071428571331,
+      "meanMs": 0.05393571428571443,
+      "minMs": 0.05129642857142715,
       "comparisons": 4548
     },
     {
@@ -380,9 +380,9 @@
       "paradigm": "iteratif",
       "scenario": "worst",
       "n": 1000,
-      "medianMs": 0.9375212500000316,
-      "meanMs": 0.9378960277777852,
-      "minMs": 0.9287330000000225,
+      "medianMs": 0.9923249999999939,
+      "meanMs": 0.9887666666666506,
+      "minMs": 0.9491249999999809,
       "comparisons": 484728
     },
     {
@@ -391,9 +391,9 @@
       "paradigm": "rekursif",
       "scenario": "worst",
       "n": 1000,
-      "medianMs": 0.06751765909090905,
-      "meanMs": 0.0680142676767681,
-      "minMs": 0.06694361363636082,
+      "medianMs": 0.06998918918918355,
+      "meanMs": 0.07140180180180071,
+      "minMs": 0.06557027027026772,
       "comparisons": 5735
     }
   ],
@@ -402,37 +402,37 @@
       "algorithm": "insertion",
       "label": "Insertion Sort",
       "scenario": "best",
-      "exponent": 1.456579110672653
+      "exponent": 1.3307730083764415
     },
     {
       "algorithm": "merge",
       "label": "Merge Sort",
       "scenario": "best",
-      "exponent": 1.2390877332928136
+      "exponent": 1.0292348064131522
     },
     {
       "algorithm": "insertion",
       "label": "Insertion Sort",
       "scenario": "average",
-      "exponent": 1.9232815224518873
+      "exponent": 1.9596498354226406
     },
     {
       "algorithm": "merge",
       "label": "Merge Sort",
       "scenario": "average",
-      "exponent": 1.2860442582290843
+      "exponent": 1.2995316188765007
     },
     {
       "algorithm": "insertion",
       "label": "Insertion Sort",
       "scenario": "worst",
-      "exponent": 1.9163166916119507
+      "exponent": 1.9782423162177183
     },
     {
       "algorithm": "merge",
       "label": "Merge Sort",
       "scenario": "worst",
-      "exponent": 1.1291650349594624
+      "exponent": 1.1671925036347015
     }
   ],
   "growthCmp": [

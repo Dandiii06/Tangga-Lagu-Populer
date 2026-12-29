@@ -28,6 +28,7 @@ export function formatNumber(v) {
 const trim = (s) => String(s).replace(/\.0+$/, '').replace(/(\.\d*?)0+$/, '$1');
 
 function niceTicks(max, count = 5) {
+  if (!Number.isFinite(max) || max <= 0) return [0, 1];
   const rough = max / count;
   const mag = 10 ** Math.floor(Math.log10(rough));
   const norm = rough / mag;
@@ -60,26 +61,10 @@ export function drawLineChart(canvas, cfg) {
   const pw = W - m.l - m.r;
   const ph = H - m.t - m.b;
 
-  const xs = cfg.series.flatMap((s) => s.points.map((p) => p.x));
-  const ys = cfg.series.flatMap((s) => s.points.map((p) => p.y)).filter((y) => y > 0);
-  const xMin = Math.min(...xs);
-  const xMax = Math.max(...xs);
+  const xs = cfg.series.flatMap((s) => s.points.map((p) => p.x)).filter(Number.isFinite);
+  const allYs = cfg.series.flatMap((s) => s.points.map((p) => p.y)).filter(Number.isFinite);
+  const positiveYs = allYs.filter((y) => y > 0);
   const log = cfg.yScale === 'log';
-
-  let yTicks;
-  let yToPx;
-  if (log) {
-    const lo = Math.floor(Math.log10(Math.min(...ys)));
-    const hi = Math.ceil(Math.log10(Math.max(...ys)));
-    yTicks = [];
-    for (let e = lo; e <= hi; e++) yTicks.push(10 ** e);
-    yToPx = (y) => m.t + ph - ((Math.log10(Math.max(y, 1e-12)) - lo) / (hi - lo || 1)) * ph;
-  } else {
-    yTicks = niceTicks(Math.max(...ys));
-    const top = yTicks[yTicks.length - 1];
-    yToPx = (y) => m.t + ph - (y / top) * ph;
-  }
-  const xToPx = (x) => m.l + ((x - xMin) / (xMax - xMin || 1)) * pw;
 
   // judul
   ctx.fillStyle = COLORS.ink;
@@ -88,7 +73,36 @@ export function drawLineChart(canvas, cfg) {
   ctx.fillText(cfg.title, m.l, 34);
   ctx.font = `400 13px ${font}`;
   ctx.fillStyle = COLORS.muted;
-  ctx.fillText(cfg.yScale === 'log' ? 'Skala sumbu Y: logaritmik' : 'Skala sumbu Y: linear', m.l, 54);
+  ctx.fillText(log ? 'Skala sumbu Y: logaritmik' : 'Skala sumbu Y: linear', m.l, 54);
+
+  if (xs.length === 0 || (log && positiveYs.length === 0) || (!log && allYs.length === 0)) {
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = `500 14px ${font}`;
+    ctx.textAlign = 'center';
+    const msg = log && positiveYs.length === 0 && allYs.length > 0
+      ? 'Tidak ada nilai > 0 untuk skala logaritmik.'
+      : 'Belum ada data untuk ditampilkan.';
+    ctx.fillText(msg, W / 2, m.t + ph / 2);
+    return;
+  }
+
+  const xMin = Math.min(...xs);
+  const xMax = Math.max(...xs);
+
+  let yTicks;
+  let yToPx;
+  if (log) {
+    const lo = Math.floor(Math.log10(Math.min(...positiveYs)));
+    const hi = Math.ceil(Math.log10(Math.max(...positiveYs)));
+    yTicks = [];
+    for (let e = lo; e <= hi; e++) yTicks.push(10 ** e);
+    yToPx = (y) => m.t + ph - ((Math.log10(y) - lo) / (hi - lo || 1)) * ph;
+  } else {
+    yTicks = niceTicks(Math.max(...allYs, 0));
+    const top = yTicks[yTicks.length - 1] || 1;
+    yToPx = (y) => m.t + ph - (y / top) * ph;
+  }
+  const xToPx = (x) => m.l + ((x - xMin) / (xMax - xMin || 1)) * pw;
 
   // grid + label Y
   ctx.font = `400 12px ${font}`;
@@ -131,17 +145,19 @@ export function drawLineChart(canvas, cfg) {
 
   // garis
   for (const s of cfg.series) {
+    const validPoints = s.points.filter((p) => Number.isFinite(p.x) && Number.isFinite(p.y) && (!log || p.y > 0));
+    if (validPoints.length === 0) continue;
     ctx.strokeStyle = s.color;
     ctx.fillStyle = s.color;
     ctx.lineWidth = 3;
     ctx.lineJoin = 'round';
     ctx.beginPath();
-    s.points.forEach((p, i) => {
+    validPoints.forEach((p, i) => {
       const x = xToPx(p.x); const y = yToPx(p.y);
       if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     });
     ctx.stroke();
-    for (const p of s.points) {
+    for (const p of validPoints) {
       ctx.beginPath(); ctx.arc(xToPx(p.x), yToPx(p.y), 4.5, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = COLORS.paper; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.strokeStyle = s.color;

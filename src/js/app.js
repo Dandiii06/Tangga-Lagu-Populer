@@ -8,11 +8,91 @@ const $ = (sel) => document.querySelector(sel);
 const fmtMs = (ms) => (ms >= 1 ? `${ms.toFixed(2)} ms` : `${(ms * 1000).toFixed(1)} µs`);
 const fmtInt = (n) => n.toLocaleString('id-ID');
 
-const state = { dataset: null, results: null, metric: 'medianMs', yScale: 'linear' };
+const CHARTS = [
+  { scenario: 'best', canvas: '#chart-best' },
+  { scenario: 'average', canvas: '#chart-average' },
+  { scenario: 'worst', canvas: '#chart-worst' },
+];
+
+const state = {
+  dataset: null,
+  results: null,
+  metric: 'medianMs',
+  yScale: 'linear',
+  sortRunId: 0,
+  benchRunId: 0,
+  benchAbort: null,
+};
+
+function parseSeed(rawValue, fallback = 2026) {
+  const trimmed = String(rawValue ?? '').trim();
+  if (trimmed === '') return fallback;
+  const num = Number(trimmed);
+  return Number.isFinite(num) ? Math.trunc(num) : fallback;
+}
+
+function parseIntClamped(rawValue, min, max, fallback) {
+  const num = Number(rawValue);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, Math.trunc(num)));
+}
+
+function fmtExp(val) {
+  return Number.isFinite(val) ? val.toFixed(2) : '–';
+}
+
+/* ---------- Reset helpers ---------- */
+
+function resetSortView() {
+  state.sortRunId++;
+  $('#stat-time').textContent = '–';
+  $('#stat-cmp').textContent = '–';
+  $('#stat-n').textContent = '–';
+  $('#stat-theory').textContent = '–';
+  $('#result-note').textContent = '';
+  $('#chart-body').replaceChildren();
+  $('#results').hidden = true;
+}
+
+function clearBenchmarkView() {
+  state.results = null;
+  $('#bench-results').hidden = true;
+  $('#result-table tbody').replaceChildren();
+  $('#growth-table tbody').replaceChildren();
+  for (const { canvas } of CHARTS) {
+    const el = $(canvas);
+    const ctx = el.getContext('2d');
+    if (ctx) ctx.clearRect(0, 0, el.width, el.height);
+  }
+}
+
+function cancelAndResetBenchmark(message = '') {
+  const wasRunning = state.benchAbort !== null;
+  if (state.benchAbort) {
+    state.benchAbort.abort();
+    state.benchAbort = null;
+  }
+  state.benchRunId++;
+  clearBenchmarkView();
+  const progress = $('#bench-progress');
+  progress.hidden = true;
+  progress.value = 0;
+  $('#bench-run').disabled = !state.dataset;
+  if (message || wasRunning) {
+    $('#bench-status').textContent = message || 'Benchmark direset. Klik "Jalankan benchmark" untuk mulai ulang.';
+  } else {
+    $('#bench-status').textContent = '';
+  }
+}
 
 /* ---------- Dataset ---------- */
 
 function setDataset(tracks, sourceLabel) {
+  if (!Array.isArray(tracks) || tracks.length === 0) {
+    throw new Error('Dataset kosong atau tidak memiliki data popularitas yang valid.');
+  }
+  cancelAndResetBenchmark();
+  resetSortView();
   state.dataset = tracks;
   $('#dataset-status').textContent = `${fmtInt(tracks.length)} lagu dimuat dari ${sourceLabel}`;
   $('#dataset-status').dataset.state = 'ok';
@@ -86,14 +166,22 @@ function renderChart(rows) {
   });
 }
 
+// Saat berganti algoritma (Insertion Sort <-> Merge Sort), reset hasil agar tidak ada request menumpuk.
+document.querySelectorAll('input[name="algo"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    resetSortView();
+  });
+});
+
 $('#sort-form').addEventListener('submit', (e) => {
   e.preventDefault();
   if (!state.dataset) return;
 
   const algo = new FormData(e.target).get('algo');
   const scenario = $('#scenario').value;
-  const n = Math.max(2, Math.min(20000, Number($('#size').value) || 100));
-  const seed = Number($('#seed').value) || 2026;
+  const n = parseIntClamped($('#size').value, 2, 20000, 100);
+  const seed = parseSeed($('#seed').value, 2026);
+  const runId = ++state.sortRunId;
 
   const strategy = createStrategy(algo);
   const input = buildScenario(state.dataset, n, scenario, { seed });   // persiapan data: tidak diukur
@@ -102,6 +190,8 @@ $('#sort-form').addEventListener('submit', (e) => {
   const t0 = performance.now();                                        // ---- mulai ukur
   const { sorted, comparisons } = strategy.run(work);
   const t1 = performance.now();                                        // ---- selesai ukur
+
+  if (runId !== state.sortRunId) return;
 
   $('#stat-time').textContent = fmtMs(t1 - t0);
   $('#stat-cmp').textContent = fmtInt(comparisons);
@@ -127,48 +217,97 @@ function uniqueAscending(values) {
   return v;
 }
 
+function parseSizes(rawText) {
+  const tokens = rawText.split(/[\s,;]+/).filter((t) => t !== '');
+  const valid = [];
+  const invalid = [];
+  for (const token of tokens) {
+    const num = Number(token);
+    if (Number.isInteger(num) && num >= 2 && num <= 20000) valid.push(num);
+    else invalid.push(token);
+  }
+  return { sizes: uniqueAscending(valid), invalid };
+}
+
+// Saat parameter benchmark (termasuk pengulangan per titik) diubah, batalkan run aktif & reset tabel hasil.
+['#sizes', '#repeats', '#best-fraction', '#bench-seed'].forEach((sel) => {
+  $(sel).addEventListener('input', () => {
+    if (state.benchAbort || state.results) {
+      cancelAndResetBenchmark('Parameter berubah — hasil sebelumnya direset. Klik "Jalankan benchmark" untuk menjalankan ulang.');
+    }
+  });
+});
+
 $('#bench-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   if (!state.dataset) return;
 
-  const sizes = uniqueAscending(
-    $('#sizes').value.split(/[\s,;]+/).map(Number).filter((v) => Number.isInteger(v) && v >= 2 && v <= 20000),
-  );
+  // Batalkan run sebelumnya dan bersihkan tabel hasil agar tidak menumpuk atau stuck.
+  cancelAndResetBenchmark();
+
+  const { sizes, invalid } = parseSizes($('#sizes').value);
   if (sizes.length < 2) {
-    $('#bench-status').textContent = 'Isi minimal 2 ukuran data (angka 2–20000, dipisah koma).';
+    const extra = invalid.length ? ` Nilai diabaikan: ${invalid.join(', ')}.` : '';
+    $('#bench-status').textContent = `Isi minimal 2 ukuran data (angka bulat 2–20000, dipisah koma).${extra}`;
     return;
   }
-  const repeats = Math.max(3, Math.min(51, Number($('#repeats').value) || 9));
-  const bestFraction = Math.max(0.001, Math.min(0.5, (Number($('#best-fraction').value) || 1) / 100));
-  const seed = Number($('#bench-seed').value) || 2026;
+  const repeats = parseIntClamped($('#repeats').value, 3, 51, 9);
+  const rawFraction = Number($('#best-fraction').value);
+  const bestFraction = Math.max(0.001, Math.min(0.5, (Number.isFinite(rawFraction) && rawFraction > 0 ? rawFraction : 1) / 100));
+  const seed = parseSeed($('#bench-seed').value, 2026);
+  const warnInvalid = invalid.length ? ` (Mengabaikan input tidak valid: ${invalid.join(', ')})` : '';
+
+  const runId = ++state.benchRunId;
+  const controller = new AbortController();
+  state.benchAbort = controller;
 
   const btn = $('#bench-run');
+  const progress = $('#bench-progress');
+  const status = $('#bench-status');
   btn.disabled = true;
-  $('#bench-progress').hidden = false;
+  progress.value = 0;
+  progress.hidden = false;
+  status.textContent = `Menyiapkan benchmark…${warnInvalid}`;
   try {
-    state.results = await runSuite({
-      dataset: state.dataset, sizes, repeats, seed, bestFraction,
-      onProgress: ({ done, total, scenario, n, algorithm }) => {
-        $('#bench-progress').value = done / total;
-        $('#bench-status').textContent = `${done}/${total} • ${algorithm} • ${scenario} • n=${n}`;
+    const results = await runSuite({
+      dataset: state.dataset,
+      sizes,
+      repeats,
+      seed,
+      bestFraction,
+      signal: controller.signal,
+      onProgress: ({ done, total, scenario, n, algorithm, phase, sample, repeats: totalRepeats }) => {
+        if (runId !== state.benchRunId) return;
+        if (phase === 'start') {
+          progress.value = done / total;
+          status.textContent = `Menjalankan ${done + 1}/${total} • ${algorithm} • ${scenario} • n=${n}…${warnInvalid}`;
+        } else if (phase === 'sample') {
+          progress.value = (done + sample / totalRepeats) / total;
+          status.textContent = `Menjalankan ${done + 1}/${total} • ${algorithm} • ${scenario} • n=${n} (pengulangan ${sample}/${totalRepeats})${warnInvalid}`;
+        } else {
+          progress.value = done / total;
+          status.textContent = `${done}/${total} • ${algorithm} • ${scenario} • n=${n}${warnInvalid}`;
+        }
       },
     });
-    $('#bench-status').textContent = `Selesai: ${state.results.length} pengukuran (median dari ${repeats} sampel).`;
+    if (runId !== state.benchRunId) return;
+    state.results = results;
+    status.textContent = `Selesai: ${results.length} pengukuran (median dari ${repeats} sampel).${warnInvalid}`;
     $('#bench-results').hidden = false;
     renderBenchmark();
   } catch (err) {
-    $('#bench-status').textContent = `Gagal: ${err.message}`;
+    if (runId !== state.benchRunId || err.name === 'AbortError') return;
+    clearBenchmarkView();
+    status.textContent = `Gagal: ${err.message}`;
   } finally {
-    btn.disabled = false;
-    $('#bench-progress').hidden = true;
+    if (runId === state.benchRunId) {
+      state.benchAbort = null;
+      btn.disabled = !state.dataset;
+      progress.hidden = true;
+      progress.value = 0;
+    }
   }
 });
-
-const CHARTS = [
-  { scenario: 'best', canvas: '#chart-best' },
-  { scenario: 'average', canvas: '#chart-average' },
-  { scenario: 'worst', canvas: '#chart-worst' },
-];
 
 function renderBenchmark() {
   const { results, metric, yScale } = state;
@@ -207,11 +346,13 @@ function renderBenchmark() {
   // eksponen pertumbuhan empiris
   const gTime = summarizeGrowth(results, 'medianMs');
   const gCmp = summarizeGrowth(results, 'comparisons');
+  const cmpByKey = new Map(gCmp.map((g) => [`${g.algorithm}|${g.scenario}`, g.exponent]));
   const gBody = $('#growth-table tbody');
   gBody.replaceChildren();
-  gTime.forEach((g, i) => {
+  gTime.forEach((g) => {
+    const cmpExp = cmpByKey.get(`${g.algorithm}|${g.scenario}`);
     const tr = document.createElement('tr');
-    [g.scenario, g.label, g.exponent.toFixed(2), gCmp[i].exponent.toFixed(2)].forEach((v, k) => {
+    [g.scenario, g.label, fmtExp(g.exponent), fmtExp(cmpExp)].forEach((v, k) => {
       const td = document.createElement('td');
       td.textContent = v;
       if (k >= 2) td.className = 'num';
@@ -240,6 +381,7 @@ document.querySelectorAll('[data-save-chart]').forEach((btn) => {
   btn.addEventListener('click', async () => {
     const id = btn.dataset.saveChart;
     const blob = await canvasToBlob($(`#chart-${id}`));
+    if (!blob) return;
     download(blob, `grafik-${state.metric === 'medianMs' ? 'waktu' : 'perbandingan'}-${id}.png`);
   });
 });

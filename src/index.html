@@ -44,7 +44,7 @@
         </fieldset>
 
         <label>Jumlah lagu (n)
-          <input type="number" id="size" min="2" max="20000" value="1000">
+          <input type="number" id="size" min="2" max="20000" step="1" value="1000">
         </label>
         <label>Kondisi data
           <select id="scenario">
@@ -54,7 +54,7 @@
           </select>
         </label>
         <label>Seed sampel
-          <input type="number" id="seed" value="2026">
+          <input type="number" id="seed" step="1" value="2026">
         </label>
         <button type="submit" class="primary" data-needs-data>Urutkan</button>
       </form>
@@ -78,13 +78,13 @@
           <input type="text" id="sizes" inputmode="numeric">
         </label>
         <label>Pengulangan per titik
-          <input type="number" id="repeats" min="3" max="51" value="9">
+          <input type="number" id="repeats" min="3" max="51" step="1" value="9">
         </label>
         <label>Data baru best case (%)
           <input type="number" id="best-fraction" min="0.1" max="50" step="0.1" value="1">
         </label>
         <label>Seed sampel
-          <input type="number" id="bench-seed" value="2026">
+          <input type="number" id="bench-seed" step="1" value="2026">
         </label>
         <button type="submit" class="primary" id="bench-run" data-needs-data>Jalankan benchmark</button>
       </form>
